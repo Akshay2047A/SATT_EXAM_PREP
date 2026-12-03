@@ -19710,6 +19710,7 @@ update();
 </script>
 
 <script
+  id="clerk-script"
   async
   crossorigin="anonymous"
   data-clerk-publishable-key="pk_test_Y29ycmVjdC10b21jYXQtNzM2Mi5jbGVyay5hY2NvdW50cy5kZXYk"
@@ -19718,19 +19719,24 @@ update();
 ></script>
 
 <script>
-  window.addEventListener("load", async function () {
-    await Clerk.load();
+  const clerkScript = document.getElementById("clerk-script");
 
+  async function initClerk() {
+    await window.Clerk.load();
     const authBar = document.getElementById("auth-bar");
 
-    if (Clerk.user) {
-      // Signed in: show user profile avatar in the top-right corner
-      Clerk.mountUserButton(authBar);
+    if (window.Clerk.user) {
+      window.Clerk.mountUserButton(authBar);
     } else {
-      // Signed out: immediately prompt the Clerk sign-in modal
-      Clerk.openSignIn();
+      window.Clerk.openSignIn();
     }
-  });
+  }
+
+  if (window.Clerk) {
+    initClerk();
+  } else {
+    clerkScript.addEventListener("load", initClerk);
+  }
 </script>
 
 </body></html>
